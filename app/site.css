@@ -1,0 +1,344 @@
+.hero {
+  border-radius: 12px;
+}
+.copy h1 {
+  font:
+    550 clamp(39px, 4.04vw, 64px)/1.04 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.064em;
+  color: #251e19;
+}
+.copy p {
+  max-width: 355px;
+}
+.heroLinks,
+.quickStudio,
+.tryRoom {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.heroLinks [data-slot],
+.roomInvite [data-slot] {
+  background: #29261f;
+  border-radius: 8px;
+  padding: 0 20px;
+  height: 46px;
+}
+.heroLinks [data-slot]:hover,
+.roomInvite [data-slot]:hover {
+  background: #664329;
+}
+.heroLinks button + button,
+.heroLinks button + button:hover {
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 550;
+}
+.heroLinks button + button:hover svg {
+  transform: translateX(4px);
+}
+.quickStudio {
+  display: none;
+}
+.hero .pin {
+  width: 36px;
+  height: 36px;
+  background: #ffffff35;
+  box-shadow: 0 1px 8px #3018001f;
+  border: 1px solid #ffffffe0;
+  backdrop-filter: blur(3px);
+}
+.pin:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+}
+.pin span {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  background: white;
+  white-space: nowrap;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.18s;
+  box-shadow: 0 4px 20px #0001;
+}
+.pin:is(:hover, :focus-visible) span {
+  visibility: visible;
+  opacity: 1;
+}
+.categories button,
+.searchbar,
+.cards .photo,
+.catalog aside,
+.gallery .photo {
+  border-radius: 9px;
+}
+.categories span,
+.heroLinks svg,
+.cards .photo {
+  transition: 0.23s ease;
+}
+.categories button:hover span {
+  transform: scale(1.07);
+}
+.cards .photo {
+  background-repeat: no-repeat;
+}
+.cards .product:hover .photo {
+  filter: brightness(0.95);
+}
+.tryRoom {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: white;
+  border-radius: 18px;
+  padding: 8px 11px;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.tryRoom svg {
+  width: 16px;
+  height: 16px;
+}
+.tryRoom:hover {
+  background: #29261f;
+  color: white;
+}
+@media (hover: hover) {
+  .cards article:not(:hover, :focus-within) .tryRoom {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.roomInvite {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  background: #edece5;
+  padding: 32px 6%;
+  border-radius: 10px;
+}
+.roomInvite h2 {
+  font-size: clamp(26px, 2.6vw, 42px);
+  line-height: 1.12;
+  max-width: 400px;
+}
+.roomInvite p {
+  max-width: 345px;
+  line-height: 1.6;
+  margin: 16px 0 23px;
+  color: #56554c;
+}
+.roomInvite > svg {
+  width: 48%;
+  height: auto;
+  color: #676c59;
+}
+.startStudio {
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 6%;
+  align-items: stretch;
+  max-width: 1140px;
+}
+.startStudio .stack {
+  align-self: center;
+  padding: 26px 0;
+}
+.startStudio h2 {
+  font-size: clamp(29px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+.startStudio p {
+  line-height: 1.5;
+  color: #6b6158;
+}
+.startScene {
+  background: url(/room.png) 79% center/cover;
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px;
+  min-height: 63vh;
+}
+.kinds {
+  display: grid;
+  gap: 8px;
+}
+.kinds button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #e4ded5;
+  border-radius: 9px;
+  font-weight: 520;
+  text-align: left;
+  padding: 17px;
+}
+.kinds button:hover,
+.kinds [aria-pressed="true"] {
+  border-color: #87644e;
+  color: #56321e;
+  background: #f9f4ed;
+}
+.kinds svg + svg {
+  margin-left: auto;
+}
+.startStudio [data-slot="button"] {
+  height: 46px;
+  border-radius: 8px;
+}
+@media (max-width: 900px) {
+  .startStudio {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 4%;
+  }
+  .heroLinks {
+    gap: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .startStudio {
+    display: block;
+    margin: 16px auto;
+  }
+  .startScene {
+    min-height: 180px;
+    background-position: 75% 69%;
+    padding: 12px;
+  }
+  .startStudio .three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .quickStudio {
+    display: flex;
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: white;
+    border-radius: 8px;
+    padding: 11px;
+    gap: 6px;
+    font-weight: 570;
+    font-size: 13px;
+  }
+  .hero {
+    aspect-ratio: 1.72;
+    background-position: 80% 65%;
+  }
+  .hero .pin {
+    width: 29px;
+    height: 29px;
+  }
+  .pin7 {
+    left: 52%;
+    top: 71%;
+  }
+  .pin6 {
+    left: 79%;
+  }
+  .pin span {
+    right: -12px;
+  }
+  .tryRoom {
+    left: 7px;
+    top: 8px;
+    padding: 7px;
+  }
+  .roomInvite {
+    flex-direction: column-reverse;
+    padding: 24px;
+  }
+  .roomInvite > svg {
+    width: 100%;
+  }
+}
+@media (max-width: 900px) {
+  .screen > .floating {
+    display: none;
+  }
+  .bottom button {
+    font-size: clamp(9px, 2.6vw, 11px);
+  }
+}
+.designBrief,
+.photoStrip {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+}
+.designBrief label {
+  font-weight: 590;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+.designBrief textarea {
+  display: block;
+  width: 100%;
+  min-height: 98px;
+  resize: vertical;
+  padding: 13px;
+  border: 1px solid #d9d4ca;
+  border-radius: 9px;
+  line-height: 1.5;
+  outline-color: #875032;
+}
+.designBrief > div,
+.photoStrip > div,
+.photoStrip small {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.designBrief button {
+  font-size: 12px;
+  background: #f5f3ef;
+  padding: 8px 10px;
+  border-radius: 7px;
+  text-align: left;
+}
+.designBrief button[aria-pressed="true"] {
+  background: #3e3026;
+  color: white;
+}
+.designBrief small,
+.photoStrip small {
+  line-height: 1.55;
+  font-size: 12px;
+  color: #746b61;
+}
+.photoStrip button {
+  flex: 1;
+  max-width: 108px;
+  aspect-ratio: 1.25;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+}
+.photoStrip button[aria-pressed="true"] {
+  outline: 2px solid #895f41;
+  outline-offset: 2px;
+}
+.photoStrip i {
+  border: 1px solid #0001;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+}

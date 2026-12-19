@@ -1,0 +1,484 @@
+body:has(.scanPage) {
+  padding: 0;
+  background: #fbfaf7;
+}
+.scanPage {
+  --ink: #252820;
+  --muted: #726d62;
+  --line: #e4e1d9;
+  color: var(--ink);
+  min-height: 100dvh;
+}
+.scanHead,
+.scanHead ol,
+.scanHead li,
+.scanHead button,
+.captureActions,
+.scanReel,
+.scanFrames,
+.captureStatus,
+.endCamera,
+.sampleUse,
+.scanBack,
+.scanHints span,
+.scanExtras,
+.scanExtras button,
+.scanPalette,
+.scanResult > div,
+.captureBusy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.scanHead {
+  height: 80px;
+  padding: 0 4.5vw;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.scanHead > button:last-child {
+  justify-self: end;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  padding: 10px;
+}
+.scanHead ol {
+  gap: 22px;
+}
+.scanHead li:not(:first-child):before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--line);
+  margin-right: 12px;
+}
+.scanHead li button {
+  font-weight: 540;
+  font-size: 13px;
+}
+.scanHead li span {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+}
+.scanHead li[aria-current] span {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.scanHead li:not([aria-current]) button:disabled {
+  color: #8a867f;
+}
+.scanPage button:disabled {
+  cursor: default;
+}
+.scanHead li svg {
+  width: 14px;
+  color: #4c6b47;
+}
+.scanLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(350px, 1fr);
+  gap: clamp(35px, 5.7vw, 98px);
+  max-width: 1440px;
+  width: 91%;
+  margin: clamp(30px, 6vh, 85px) auto;
+  align-items: center;
+  padding-bottom: 30px;
+}
+.scanVisual,
+.scanForm {
+  min-width: 0;
+}
+.scanVisual {
+  display: grid;
+  gap: 15px;
+  align-self: start;
+}
+.viewfinder,
+.floorSketch {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 59vh, 740px);
+  border-radius: 16px;
+  background: #21221e center/cover no-repeat;
+  overflow: hidden;
+}
+.floorSketch {
+  background: #f0eee7;
+  stroke-width: 1;
+}
+.viewfinder {
+  background-position: 79% 60%;
+  isolation: isolate;
+}
+.viewfinder.hasFrame {
+  background-size: contain;
+  background-position: center;
+}
+.viewfinder.hasFrame[style*="room.png"] {
+  background-size: cover;
+  background-position: 79% 60%;
+}
+.viewfinder video:not([hidden]) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #181916;
+}
+.finderMarks {
+  position: absolute;
+  inset: 8%;
+  pointer-events: none;
+}
+.finderMarks i {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: solid #ffffffb3;
+  border-width: 2px 0 0 2px;
+  border-radius: 6px 0 0 0;
+}
+.finderMarks i:nth-child(2) {
+  right: 0;
+  transform: rotate(90deg);
+}
+.finderMarks i:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+.finderMarks i:last-child {
+  bottom: 0;
+  transform: rotate(270deg);
+}
+.captureStatus,
+.endCamera,
+.sampleUse,
+.shutterBar span {
+  position: absolute;
+  background: #211d18b8;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 28px;
+  backdrop-filter: blur(10px);
+  font-weight: 510;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.captureStatus {
+  left: 18px;
+  top: 18px;
+}
+.endCamera {
+  right: 18px;
+  top: 18px;
+}
+.sampleUse {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  color: var(--ink);
+  padding: 13px 21px;
+}
+.shutterBar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  display: grid;
+  justify-items: center;
+}
+.shutterBar span {
+  bottom: 78px;
+}
+.shutter {
+  height: 66px;
+  width: 66px;
+  border: 3px solid white;
+  background: white;
+  background-clip: content-box;
+  padding: 4px;
+  border-radius: 50%;
+}
+.shutter:active {
+  transform: scale(0.92);
+}
+.captureBusy {
+  position: absolute;
+  inset: 0;
+  background: #1d1c1ab3;
+  color: white;
+  flex-direction: column;
+  justify-content: center;
+}
+.captureBusy button {
+  text-decoration: underline;
+}
+.captureActions button {
+  flex: 1;
+}
+.scanPage [data-slot="button"] {
+  height: 49px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.scanPage [data-slot="button"]:not(.border) {
+  background: var(--ink);
+  color: white;
+}
+.scanPage [data-slot="button"]:not(.border):hover {
+  background: #443728;
+}
+.scanReel,
+.scanFrames {
+  min-width: 0;
+}
+.scanReel > button {
+  padding: 6px;
+  flex: none;
+}
+.scanReel button:disabled {
+  opacity: 0.35;
+}
+.scanFrames {
+  overflow: auto;
+  padding: 4px;
+  flex: 1;
+  scrollbar-width: thin;
+}
+.scanFrames button {
+  width: 58px;
+  height: 46px;
+  flex: none;
+  border-radius: 5px;
+  background: center/cover;
+}
+.scanFrames button[aria-pressed="true"] {
+  outline: 2px solid #884925;
+  outline-offset: 2px;
+}
+.scanForm {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  max-width: 470px;
+}
+.scanForm h1 {
+  font:
+    570 clamp(32px, 3.35vw, 53px)/1.08 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.059em;
+}
+.scanForm p,
+.scanHints,
+.scanForm small,
+.scanTrack {
+  line-height: 1.55;
+  color: var(--muted);
+}
+.scanForm p {
+  font-size: 16px;
+}
+.scanHints {
+  display: grid;
+  gap: 14px;
+  color: #403d36;
+}
+.scanHints span {
+  align-items: flex-start;
+  gap: 12px;
+}
+.scanHints svg {
+  margin-top: 2px;
+  color: #895335;
+}
+.scanTrack {
+  font-size: 13px;
+}
+.scanTrack b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.scanTrack > div {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.scanTrack i {
+  height: 5px;
+  background: #e6e1d8;
+  flex: 1;
+  border-radius: 2px;
+}
+.scanTrack i.taken {
+  background: #96603a;
+}
+.scanForm > small {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.scanExtras {
+  justify-content: space-between;
+  font-size: 13px;
+}
+.scanExtras button,
+.scanBack {
+  font-weight: 530;
+}
+.scanForm label {
+  font-weight: 540;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.scanForm select,
+.scanForm input {
+  background: white;
+  height: 46px;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 100%;
+}
+.scanSizes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.scanPalette {
+  font-size: 13px;
+}
+.scanPalette span {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #0001;
+  border-radius: 50%;
+}
+.scanPalette span + span {
+  margin-left: 20px;
+}
+.scanResult {
+  display: grid;
+  gap: 10px;
+}
+.scanResult > div {
+  overflow: auto;
+}
+.scanResult > div > span {
+  min-width: 64px;
+  max-width: 88px;
+  font-size: 12px;
+}
+.scanResult .photo {
+  aspect-ratio: 1.4;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+.captureError {
+  color: #9e3828;
+  line-height: 1.45;
+}
+@media (max-width: 900px) {
+  .scanHead {
+    grid-template-columns: 1fr auto;
+    height: auto;
+    padding: 13px 5%;
+    gap: 14px;
+  }
+  .scanHead ol {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-content: center;
+    gap: 12px;
+  }
+  .scanHead li:not(:first-child):before {
+    width: 20px;
+    margin-right: 2px;
+  }
+  .scanLayout {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: 20px auto 0;
+    gap: 24px;
+  }
+  .viewfinder,
+  .floorSketch {
+    height: clamp(220px, 36dvh, 405px);
+  }
+  .scanForm {
+    max-width: none;
+    gap: 15px;
+  }
+  .scanForm p {
+    font-size: 14px;
+  }
+  .scanPage [data-slot="button"] {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+  .scanVisual {
+    gap: 10px;
+  }
+  .captureStatus,
+  .endCamera {
+    font-size: 11px;
+    top: 10px;
+    padding: 8px 11px;
+  }
+  .captureStatus {
+    left: 10px;
+  }
+  .endCamera {
+    right: 10px;
+  }
+  .sampleUse {
+    bottom: 14px;
+    padding: 11px 16px;
+  }
+}
+@media (max-width: 480px) {
+  .scanHead ol {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .scanHead li,
+  .scanHead li button {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .scanHead li span {
+    width: 23px;
+    height: 23px;
+  }
+  .scanHead li:not(:first-child):before {
+    display: none;
+  }
+  .scanPage .captureActions button {
+    gap: 5px;
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  .scanHints {
+    font-size: 13px;
+    gap: 9px;
+  }
+  .scanForm h1 {
+    font-size: 30px;
+  }
+  .scanLayout {
+    margin-top: 12px;
+  }
+}
