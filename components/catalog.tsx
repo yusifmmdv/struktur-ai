@@ -1,13 +1,6 @@
-import { useState } from "react";
-import {
-  Search,
-  ArrowRight,
-  ScanLine,
-  Ruler,
-  ArrowUpRight,
-  Store,
-  SlidersHorizontal,
-} from "lucide-react";
+import { useRef, useState } from "react";
+import { Search, ArrowRight, SlidersHorizontal, X } from "lucide-react";
+import { RoomHero, RoomTutorial, StoreShowcase } from "./home-details";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
@@ -18,7 +11,7 @@ export function catalog(f: Filter = {}, q = "") {
   go("C02/" + encodeURIComponent(new URLSearchParams({ ...f, q }).toString()));
 }
 export function Catalog() {
-  const { screen, arg, live: items, data } = useDemo();
+  const { screen, arg, live: items } = useDemo();
   const params = new URLSearchParams(
     new URLSearchParams("v=" + (arg || "")).get("v") || "",
   );
@@ -34,6 +27,17 @@ export function Catalog() {
   const [sort, order] = useState("");
   const [count, more] = useState(6);
   const [modal, open] = useState(screen === "filters");
+  const filterTrigger = useRef<HTMLButtonElement>(null);
+  const activeFilters = keys.filter((key) => Boolean(f[key]));
+  function updateFilter(key: (typeof keys)[number], value: string) {
+    filter((current) => ({ ...current, [key]: value }));
+    more(6);
+  }
+  function clear() {
+    filter({});
+    search("");
+    more(6);
+  }
 
   const variants = items.flatMap(options);
   const result = variants.filter(
@@ -64,12 +68,12 @@ export function Catalog() {
               min={0}
               placeholder="Maksimum"
               value={f[k] || ""}
-              onChange={(e) => filter({ ...f, [k]: e.target.value })}
+              onChange={(e) => updateFilter(k, e.target.value)}
             />
           ) : (
             <select
               value={f[k] || ""}
-              onChange={(e) => filter({ ...f, [k]: e.target.value })}
+              onChange={(e) => updateFilter(k, e.target.value)}
             >
               <option value="">Hamısı</option>
               {Array.from(
@@ -84,13 +88,7 @@ export function Catalog() {
           )}
         </label>
       ))}
-      <Button
-        variant="outline"
-        onClick={() => {
-          filter({});
-          search("");
-        }}
-      >
+      <Button variant="outline" onClick={clear}>
         Filtrləri təmizlə
       </Button>
     </div>
@@ -109,7 +107,10 @@ export function Catalog() {
         aria-label="Axtarış"
         type="search"
         value={query}
-        onChange={(e) => search(e.target.value)}
+        onChange={(e) => {
+          search(e.target.value);
+          more(6);
+        }}
         placeholder="Mebel və ya mağaza axtarın"
       />
       <Button>Axtar</Button>
@@ -117,47 +118,7 @@ export function Catalog() {
   );
   return !page ? (
     <>
-      <h1 className="mobile">Evinə uyğun mebel tap</h1>
-      <section className="hero">
-        <div className="copy">
-          <h1>
-            Mebeli seçin.
-            <br />
-            Otağınızda görün.
-          </h1>
-          <p>
-            Yerli mağazalardan mebelləri müqayisə edin, öz otağınızda 3D
-            sınayın.
-          </p>
-          <div className="heroLinks">
-            <Button onClick={() => go("A01/scan")}>
-              <ScanLine />
-              Otağı skan et
-            </Button>
-            <button onClick={() => catalog()}>
-              Kataloqa bax <ArrowRight />
-            </button>
-          </div>
-        </div>
-        <button className="quickStudio" onClick={() => go("A01/scan")}>
-          <ScanLine />
-          Otağı skan et
-        </button>
-        {items
-          .filter((x) => [6, 7].includes(x.id))
-          .map((x) => (
-            <button
-              key={x.id}
-              className={"pin pin" + x.id}
-              aria-label={x.name}
-              onClick={() => go("C03/" + x.id)}
-            >
-              <span>
-                {x.name}　<b>{x.price} ₼</b>
-              </span>
-            </button>
-          ))}
-      </section>
+      <RoomHero items={items} />
       {bar}
       <section>
         <h2>Kateqoriyalar</h2>
@@ -181,104 +142,79 @@ export function Catalog() {
       </div>
       <section>
         <div className="heading">
-          <h2>Seçilmiş mebellər</h2>
+          <h2>Kataloqdan seçim</h2>
           <button onClick={() => catalog()}>
             Hamısına bax <ArrowRight />
           </button>
         </div>
         <Cards rows={items.slice(0, 4)} />
       </section>
-      <section className="roomInvite">
-        <div>
-          <h2>Otağınızı yenidən dizayn edin</h2>
-          <p>
-            Foto və ölçüləri əlavə edin, istədiyiniz üslubu yazın və təklif
-            olunan otaqda gəzin.
-          </p>
-          <LinkBtn to="A01/scan">
-            <Ruler /> Öz otağımı qur
-          </LinkBtn>
-        </div>
-        <svg
-          viewBox="0 0 400 214"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-        >
-          <path d="M66 28H334V191H66Z" strokeWidth="4" />
-          <path d="M96 28H170M210 28H306" stroke="#edece5" strokeWidth="6" />
-          <path
-            d="M66 19V9M334 19V9M66 14H334M54 28H44M54 191H44M49 28V191"
-            strokeWidth=".6"
-          />
-          <g
-            fill="currentColor"
-            stroke="none"
-            fontSize="10"
-            textAnchor="middle"
-          >
-            <text x="200" y="10">
-              520 sm
-            </text>
-            <text transform="translate(43 110) rotate(-90)">410 sm</text>
-          </g>
-          <rect x="114" y="40" width="122" height="48" rx="7" />
-          <path d="M123 87V49H227V87M175 49V87" />
-          <rect x="142" y="110" width="65" height="32" rx="14" />
-          <g transform="translate(260 120) rotate(-60)">
-            <rect x="-22" y="-21" width="44" height="42" rx="9" />
-            <rect x="-16" y="-19" width="32" height="30" rx="6" />
-          </g>
-          <circle cx="98" cy="142" r="15" />
-          <path d="M316 64H332V162H316ZM258 30H308V48H258Z" />
-        </svg>
-      </section>
-      <section>
-        <h2>Mağazalar</h2>
-        <div className="stores">
-          {data.stores.map((s, i) => (
-            <button key={i} onClick={() => go("C07/" + i)}>
-              <Store />
-              {s.name}
-              <ArrowUpRight />
-            </button>
-          ))}
-        </div>
-      </section>
-      <section>
-        <h2>Necə işləyir?</h2>
-        <div className="steps">
-          <span>01　Axtar</span>
-          <span>02　Müqayisə et</span>
-          <span>03　Otaqda bax</span>
-          <span>04　Qiymət və stoku soruş</span>
-        </div>
-      </section>
+      <RoomTutorial />
+      <StoreShowcase />
     </>
   ) : (
     <>
-      <div className="heading">
-        <h2>{f.type === "Masa" ? "Masalar" : f.type || "Bütün mebellər"}</h2>
-        <select
-          aria-label="Sıralama"
-          value={sort}
-          onChange={(e) => order(e.target.value)}
-        >
-          <option value="">Qiymət üzrə sırala</option>
-          <option value="1">Ucuzdan bahaya</option>
-          <option value="-1">Bahadan ucuza</option>
-        </select>
+      <div className="catalogIntro">
+        <a className="catalogHome" href="#C01">
+          Ana səhifə
+        </a>
+        <h1>{f.type === "Masa" ? "Masalar" : f.type || "Bütün mebellər"}</h1>
       </div>
       {bar}
-      <div className="heading">
-        <button onClick={() => go()}>
-          Ana səhifə　/　{unique.length} nəticə
-        </button>
-        <Button className="mobile" onClick={() => open(true)}>
-          <SlidersHorizontal />
-          Filtrlər
-        </Button>
+      <div className="resultBar">
+        <span role="status">{unique.length} nəticə</span>
+        <div>
+          <Button
+            ref={filterTrigger}
+            className="mobile filterTrigger"
+            variant="outline"
+            onClick={() => open(true)}
+          >
+            <SlidersHorizontal />
+            Filtrlər
+            {activeFilters.length ? " (" + activeFilters.length + ")" : ""}
+          </Button>
+          <select
+            aria-label="Sıralama"
+            value={sort}
+            onChange={(e) => {
+              order(e.target.value);
+              more(6);
+            }}
+          >
+            <option value="">Standart sıra</option>
+            <option value="1">Ucuzdan bahaya</option>
+            <option value="-1">Bahadan ucuza</option>
+          </select>
+        </div>
       </div>
+      {(activeFilters.length > 0 || query.trim()) && (
+        <div className="activeFilters" aria-label="Aktiv filtrlər">
+          {activeFilters.map((key) => (
+            <button
+              key={key}
+              onClick={() => updateFilter(key, "")}
+              aria-label={filters[key] + " filtrini sil"}
+            >
+              {filters[key]} · {f[key]} <X />
+            </button>
+          ))}
+          {query.trim() && (
+            <button
+              onClick={() => {
+                search("");
+                more(6);
+              }}
+              aria-label="Axtarışı sil"
+            >
+              {query} <X />
+            </button>
+          )}
+          <button className="clearFilters" onClick={clear}>
+            Hamısını təmizlə
+          </button>
+        </div>
+      )}
       <div className="catalog">
         <aside>
           <h3>Filtrlər</h3>
@@ -302,19 +238,21 @@ export function Catalog() {
             title="Nəticə tapılmadı"
             note="Ölçü və qiymət hədlərini dəyişin."
           >
-            <Button
-              onClick={() => {
-                filter({});
-                search("");
-              }}
-            >
-              Hamısını təmizlə
-            </Button>
+            <Button onClick={clear}>Hamısını təmizlə</Button>
           </Notice>
         )}
       </div>
       <Dialog open={modal} onOpenChange={open}>
-        <DialogContent aria-describedby={undefined} className="panel">
+        <DialogContent
+          aria-describedby={undefined}
+          className="panel filterPanel"
+          onCloseAutoFocus={(event) => {
+            if (filterTrigger.current?.getClientRects().length) {
+              event.preventDefault();
+              filterTrigger.current.focus();
+            }
+          }}
+        >
           <DialogTitle>Filtrlər</DialogTitle>
           {fieldset}
           <Button onClick={() => open(false)}>

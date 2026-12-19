@@ -21,6 +21,7 @@ import {
   Cards,
   Photo,
   Mini,
+  AddToCart,
   Compare,
   Save,
   Title,
@@ -145,6 +146,7 @@ export function ProductView() {
             <ArrowRight />
           </Button>
           <div className="row">
+            <AddToCart x={option(p, color)} />
             <Button
               variant="outline"
               onClick={() => {

@@ -12,6 +12,7 @@ export const groups = [
     "C03 Məhsul haqqında məlumat",
     "C04 Məhsul müqayisəsi",
     "C05 Seçilmiş mebellər",
+    "C17 Səbət",
     "C06 Mağaza axtarışı",
     "C07 Mağazanın vitrini",
   ],

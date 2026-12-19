@@ -365,6 +365,7 @@ export default function Scan() {
   const [plan, setPlan] = useState<Design | null>(null);
   const [busy, setBusy] = useState(false);
   const resultForm = useRef<HTMLFormElement>(null);
+  const stepHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (plan)
       resultForm.current?.lastElementChild?.scrollIntoView({
@@ -375,6 +376,9 @@ export default function Scan() {
   function move(n: number) {
     stepTo(n);
     window.scrollTo(0, 0);
+    requestAnimationFrame(() =>
+      stepHeading.current?.focus({ preventScroll: true }),
+    );
   }
   function add(frames: Shot[]) {
     const old = shots[0]?.url === sample.url ? [] : shots;
@@ -533,7 +537,7 @@ export default function Scan() {
               Geri
             </button>
           )}
-          <h1>
+          <h1 ref={stepHeading} tabIndex={-1}>
             {["Otağı skan et", "Ölçüləri təsdiqlə", "Otağı yenilə"][step]}
           </h1>
           {step === 0 ? (

@@ -482,3 +482,36 @@ body:has(.scanPage) {
     margin-top: 12px;
   }
 }
+
+.scanPage {
+  --ink: var(--walnut);
+  --line: #e7ddd2;
+  --muted: #695d52;
+  background: var(--paper);
+}
+.scanHead {
+  background: var(--paper);
+}
+.scanHead li button:not(:disabled):hover span {
+  background: var(--parchment);
+  border-color: #b9977c;
+}
+.scanForm h1:focus {
+  outline: none;
+}
+.floorSketch {
+  background-color: var(--parchment);
+  border: 1px solid var(--line);
+}
+.scanPage .scanForm [data-slot="button"][data-variant="default"] {
+  background: var(--walnut);
+}
+.scanPage .scanForm [data-slot="button"][data-variant="default"]:hover {
+  background: #5a3c2c;
+}
+.scanResult {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--parchment);
+}

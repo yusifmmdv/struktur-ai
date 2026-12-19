@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NumberFlow from "@number-flow/react";
 import {
   LayoutDashboard,
   Package,
@@ -63,14 +64,21 @@ export function Merchant() {
   const { screen, data, shop, inbox, mine, arg, detail } = useDemo();
   const unread = inbox.filter((x) => !x.reply && !x.closed).length;
   const index = pages.indexOf(screen);
+  const section =
+    (
+      { S04: "S02", S07: "S06", S11: "S05", S12: "S06" } as Record<
+        string,
+        string
+      >
+    )[screen] || screen;
   const menu = (
-    <div className="sidemenu">
+    <nav className="sidemenu" aria-label="Mağaza bölmələri">
       {pages.map((code, i) => {
         const Icon = icons[i];
         return (
           <button
             key={code}
-            aria-current={screen === code ? "page" : undefined}
+            aria-current={section === code ? "page" : undefined}
             onClick={() => go(code)}
           >
             <Icon />
@@ -83,7 +91,7 @@ export function Merchant() {
         <LogOut />
         Çıxış
       </button>
-    </div>
+    </nav>
   );
   const updated = mine.find((x) => x.id === Number(arg)) || mine[0];
   const last = option(updated, updated.colors[Number(detail) || 0]);
@@ -124,7 +132,6 @@ export function Merchant() {
                   ? titles[screen]
                   : labels[index]
             }
-            sub="Mağaza paneli · Demo"
           />
           {screen === "menu" && (
             <>
@@ -158,7 +165,9 @@ export function Merchant() {
                       {["Aktiv məhsul", "Stok yoxlanışı", "Yeni sorğu"][i]}
                       <ArrowUpRight />
                     </span>
-                    <b>{n}</b>
+                    <b>
+                      <NumberFlow value={n} />
+                    </b>
                   </button>
                 ))}
               </div>
@@ -201,17 +210,24 @@ export function Merchant() {
           )}
         </main>
       </div>
-      <div className="mobile bottom">
+      <nav
+        className="mobile bottom merchantBottom"
+        aria-label="Mağaza panelinin mobil menyusu"
+      >
         {[0, 1, 3, 4].map((i) => {
           const Icon = icons[i];
           return (
-            <button key={i} onClick={() => go(pages[i])}>
+            <button
+              key={i}
+              aria-current={section === pages[i] ? "page" : undefined}
+              onClick={() => go(pages[i])}
+            >
               <Icon />
               {i === 3 ? "Stok" : labels[i]}
             </button>
           );
         })}
-      </div>
+      </nav>
     </div>
   );
 }

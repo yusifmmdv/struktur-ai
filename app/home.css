@@ -1,0 +1,948 @@
+.buyerHeader .buyerCartLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.buyerCartLink:is(:hover, [aria-current]) {
+  background: var(--parchment);
+}
+.buyerCartLink b {
+  padding: 2px 5px;
+  color: white;
+  background: var(--walnut);
+  border-radius: 8px;
+  font-size: 10px;
+}
+.homeHero .copy {
+  padding-block: clamp(22px, 3.8vw, 52px);
+}
+.heroCatalogLink {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 42px;
+  font-weight: 600;
+}
+.heroCatalogLink:hover svg {
+  transform: translateX(4px);
+}
+.heroPicker {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 13px;
+  border-top: 1px solid #c8b6a4;
+}
+.heroChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.heroChoices button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px 4px 4px;
+  min-height: 43px;
+  border: 1px solid #c9b4a0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 580;
+}
+.heroChoices button:is(:hover, [aria-pressed="true"]) {
+  background: #fff8ed;
+  color: var(--walnut);
+  border-color: #8c6549;
+}
+.heroChoices .photo {
+  width: 35px;
+  height: 32px;
+  border-radius: 4px;
+}
+.heroPicked {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.heroPicked:hover {
+  background: #fff8ed;
+}
+.heroPicked span {
+  display: grid;
+}
+.heroPicked small {
+  font-size: 11px;
+}
+.homeHero .pin[aria-pressed="true"] {
+  background: #4a2b20bb;
+  box-shadow: 0 0 0 5px #fff9ed57;
+}
+.homeHero .pin[aria-pressed="true"] span {
+  opacity: 1;
+  visibility: visible;
+}
+.homeHero .pin:hover {
+  z-index: 1;
+}
+.productCard .productNameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.productNameRow > span:first-child {
+  display: grid;
+  gap: 3px;
+}
+.productOpen {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ead9c8;
+  background: #f8eee3;
+  color: var(--walnut);
+  transition:
+    color 0.16s,
+    background-color 0.16s,
+    border-color 0.16s;
+}
+.productOpen svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.18s ease;
+}
+.product:is(:hover, :focus-visible) .productOpen {
+  background: var(--walnut);
+  color: white;
+  border-color: var(--walnut);
+}
+.product:is(:hover, :focus-visible) .productOpen svg {
+  transform: translate(2px, -2px);
+}
+.product:active .productOpen svg {
+  transform: scale(0.9);
+}
+.productActions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px auto;
+  gap: 4px;
+  padding: 5px;
+  align-items: stretch;
+}
+.productActions .cartAdd[data-slot="button"] {
+  justify-content: center;
+  height: auto;
+  min-height: 42px;
+  padding: 4px 6px;
+  white-space: normal;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.26;
+}
+.productActions .compactCompare,
+.productActions .tryRoom {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 7px;
+  min-height: 42px;
+}
+.productActions .compactCompare svg {
+  width: 18px;
+  height: 18px;
+}
+.productActions .compactCompare[aria-pressed="true"] {
+  border-color: #b68661;
+}
+.buyerMain > .roomTutorial {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 48px);
+  padding: clamp(17px, 3.5vw, 48px);
+  border-radius: 12px;
+  margin-top: clamp(26px, 5vw, 60px);
+  color: #fff9f1;
+  background: #3b281f;
+}
+.roomTutorial .tutorialIntro h2 {
+  color: #fff9f1;
+  font-size: clamp(25px, 3.45vw, 45px);
+  line-height: 1.06;
+}
+.tutorialIntro p {
+  margin: 10px 0 17px;
+  max-width: 33ch;
+  line-height: 1.55;
+  color: #ead4c0;
+}
+.tutorialIntro [data-slot="button"] {
+  background: #f2e0ce;
+  color: var(--walnut);
+}
+.tutorialIntro [data-slot="button"]:hover {
+  background: white;
+}
+@keyframes tutorial-in {
+  from {
+    opacity: 0.55;
+  }
+}
+.storeShowcase .showcaseTabs button {
+  min-height: 58px;
+}
+.showcaseTabs .shopTabPhoto {
+  flex: none;
+  width: 52px;
+  height: 40px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 5px;
+}
+.storeShowcase .showcasePanel:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(155px, 0.82fr);
+  padding: clamp(9px, 2.1vw, 24px);
+  align-items: start;
+  gap: 12px clamp(12px, 2vw, 30px);
+  animation: tutorial-in 0.24s ease-out;
+}
+.shopScene {
+  grid-row: span 2;
+  position: relative;
+  align-self: stretch;
+  border-radius: 7px;
+  overflow: clip;
+}
+.shopSceneImage {
+  width: 100%;
+  height: 100%;
+  min-height: 165px;
+  aspect-ratio: 1.62;
+  background-size: cover;
+  background-position: center;
+}
+.shopScene figcaption {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  background: #322118e8;
+  color: #fff9ef;
+  padding: 5px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+.storeShowcase .showcasePhotos .photo {
+  aspect-ratio: 1.67;
+}
+.storeShowcase .showcaseCopy {
+  gap: 4px;
+}
+.storeShowcase .showcaseCopy a {
+  min-height: 29px;
+}
+.footerBrand .footerContact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  margin-top: 12px;
+  border: 1px solid #94735d;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.footerContact:hover {
+  background: #ffffff12;
+}
+.footerContact svg {
+  width: 15px;
+  height: 15px;
+}
+.cartPage {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+}
+.cartLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(205px, 0.37fr);
+  align-items: start;
+  gap: 14px;
+}
+.cartLines,
+.cartSummary,
+.cartEmpty {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+.cartSummary,
+.cartEmpty {
+  padding: clamp(14px, 3vw, 27px);
+}
+.cartEmpty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.cartSummary strong {
+  display: block;
+  margin-block: 9px;
+  color: var(--walnut);
+  font-size: 25px;
+}
+.cartSummary p,
+.cartEmpty p {
+  line-height: 1.5;
+  color: var(--muted);
+}
+.cartLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto 34px;
+  align-items: center;
+  padding: 9px;
+  gap: 9px;
+}
+.cartLine + .cartLine {
+  border-top: 1px solid var(--line);
+}
+.cartItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cartItem .photo {
+  flex: none;
+  width: 73px;
+  border-radius: 6px;
+}
+.cartItem > span:last-child,
+.cartLineInfo {
+  display: grid;
+  gap: 3px;
+}
+.cartItem:hover b,
+.cartLineInfo a:hover {
+  text-decoration: underline;
+}
+.cartItem small,
+.cartLineInfo a,
+.cartUnavailable {
+  font-size: 11px;
+}
+.cartLineInfo a {
+  color: var(--copper);
+}
+.cartQty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.cartQty button,
+.cartRemove {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 36px;
+}
+.cartQty button:disabled {
+  opacity: 0.35;
+}
+.cartQty button:not(:disabled):hover,
+.cartRemove:hover {
+  background: var(--parchment);
+}
+.cartQty svg,
+.cartRemove svg {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 1100px) {
+  .buyerCartLink > span {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .buyerHeader .buyerCartLink {
+    margin-left: auto;
+    margin-right: 7px;
+  }
+  .buyerHeader .wrap > .navTrigger.mobile {
+    flex: none;
+  }
+  .cartLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .heroPicker {
+    margin-top: 11px;
+    padding-top: 8px;
+  }
+  .homeHero .pin6 {
+    left: 72%;
+    top: 48%;
+  }
+  .buyerMain > .roomTutorial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .showcaseTabs .shopTabPhoto {
+    width: 30px;
+    height: 32px;
+  }
+}
+@media (max-width: 540px) {
+  .showcaseTabs button {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .showcaseTabs .shopTabPhoto {
+    width: 100%;
+    height: 35px;
+  }
+  .storeShowcase .showcasePanel:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shopScene {
+    grid-row: auto;
+  }
+  .productActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .productActions .cartAdd {
+    grid-column: 1 / -1;
+  }
+  .productActions .compactCompare,
+  .productActions .tryRoom {
+    width: 100%;
+  }
+  .cartLine {
+    grid-template-columns: minmax(0, 1fr) auto 36px;
+  }
+  .cartLine .cartItem {
+    grid-column: 1 / -1;
+  }
+  .cartLineInfo {
+    justify-self: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storeShowcase .showcasePanel:not([hidden]) {
+    animation: none;
+  }
+  .productOpen,
+  .productOpen svg {
+    transition: none;
+  }
+}
+
+.homeHero .copy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --lamp-x: 78%;
+  --lamp-y: 30%;
+}
+.heroSurface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 20%, #fff9eb9e, transparent 63%),
+    repeating-linear-gradient(112deg, #aa7c4d0b 0 1px, transparent 1px 4px),
+    linear-gradient(122deg, #f6eddf, #e8d5bf);
+  transition: background-color 0.25s ease;
+}
+.heroSurface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--lamp-x) var(--lamp-y),
+    #fff7d8c2,
+    #fff1cc43 20%,
+    transparent 53%
+  );
+  opacity: 0.22;
+  transition: opacity 0.28s ease;
+}
+.copy[data-lit="true"] .heroSurface::after {
+  opacity: 1;
+}
+.heroBlueprint {
+  position: absolute;
+  width: 116%;
+  height: 100%;
+  left: -3%;
+  top: 1%;
+  color: #764f36;
+  opacity: 0.19;
+  stroke-width: 0.8;
+  transform: rotate(-13deg) scale(1.06);
+  transform-origin: 65% 45%;
+  mask-image: radial-gradient(
+    circle at var(--lamp-x) var(--lamp-y),
+    black 8%,
+    #000b 22%,
+    transparent 54%
+  );
+  transition: opacity 0.28s ease;
+}
+.copy[data-lit="true"] .heroBlueprint {
+  opacity: 0.48;
+}
+.copy[data-material="walnut"] .heroSurface {
+  background:
+    radial-gradient(ellipse at 85% 23%, #fff8e8a6, transparent 63%),
+    repeating-linear-gradient(112deg, #aa7c4d0d 0 1px, transparent 1px 4px),
+    linear-gradient(122deg, #f1e2d1, #dec4aa);
+}
+.copy:focus-within .heroBlueprint {
+  opacity: 0.36;
+}
+.roomFilm {
+  --film-duration: 15s;
+  --film-ink: #fff3e0;
+  --film-panel: #251a14;
+  --film-line: #a88368;
+  display: grid;
+  border: 1px solid var(--film-line);
+  border-radius: 12px;
+  background: var(--film-panel);
+  overflow: clip;
+  box-shadow: 0 16px 30px #160c0750;
+  color: var(--film-ink);
+  --color-accent: #e2ac81;
+  --color-on-accent: #271911;
+}
+.filmStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.75;
+  isolation: isolate;
+  overflow: clip;
+  background: #271b15;
+}
+.filmCapture,
+.filmPlan,
+.filmWalk,
+.filmFlash {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.filmPhoto,
+.filmWalkPhoto {
+  position: absolute;
+  inset: -2%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.filmPhoto {
+  background-image: url(/room.png);
+  background-position: 80% 62%;
+}
+.filmWalkPhoto {
+  background-image: url(/tutorial/room-walkthrough.webp), url(/room.png);
+  background-position:
+    50% 51%,
+    80% 60%;
+}
+.filmStage::after {
+  content: "";
+  position: absolute;
+  inset: 52% 0 0;
+  background: linear-gradient(transparent, #150c07ce);
+  pointer-events: none;
+}
+.filmViewfinder {
+  position: absolute;
+  inset: 13% 15% 22%;
+  border: 1px solid #fff0d4a0;
+  border-radius: 8px;
+  color: #fff5df;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 18px,
+    #fff6dd19 18px 19px
+  );
+}
+.filmViewfinder span {
+  position: absolute;
+  width: 13%;
+  height: 22%;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+.filmViewfinder span:nth-child(1) {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.filmViewfinder span:nth-child(2) {
+  top: -1px;
+  right: -1px;
+  border-left: 0;
+  border-bottom: 0;
+}
+.filmViewfinder span:nth-child(3) {
+  bottom: -1px;
+  right: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+.filmViewfinder span:nth-child(4) {
+  bottom: -1px;
+  left: -1px;
+  border-right: 0;
+  border-top: 0;
+}
+.filmViewfinder i {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 11%;
+  height: 2px;
+  background: #ffe4bb;
+  box-shadow: 0 0 15px 2px #ffe1af;
+}
+.filmPlan {
+  background:
+    radial-gradient(ellipse at 58% 45%, #71513a, #34241b 73%), #34241b;
+  perspective: 630px;
+}
+.filmPlan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, #f6d8ab20 0 1px, transparent 1px 23px),
+    repeating-linear-gradient(90deg, #f6d8ab20 0 1px, transparent 1px 23px);
+  mask-image: radial-gradient(ellipse, black 35%, transparent 96%);
+}
+.filmBlueprint {
+  position: absolute;
+  width: 100%;
+  height: 97%;
+  color: #ffdfac;
+}
+.filmPlanWalls path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.filmWalkMarker {
+  position: absolute;
+  left: 46%;
+  top: 69%;
+  width: 13%;
+  aspect-ratio: 2.8;
+  border: 1px solid #fff1d7;
+  background: #fff3df25;
+  border-radius: 50%;
+}
+.filmWalkMarker span {
+  position: absolute;
+  left: 38%;
+  top: 24%;
+  width: 22%;
+  aspect-ratio: 2;
+  border-radius: 50%;
+  background: #fff4de;
+}
+.filmFlash {
+  background: #f8d9aa;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.filmCaption {
+  position: absolute;
+  left: clamp(7px, 2vw, 15px);
+  right: clamp(7px, 2vw, 15px);
+  bottom: clamp(7px, 2vw, 15px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: calc(100% - 18px);
+  padding: 5px 9px;
+  border: 1px solid #edd3ab6e;
+  border-radius: 6px;
+  background: #231711db;
+  color: #fff3df;
+  font-size: clamp(10px, 1.5vw, 13px);
+  line-height: 1.3;
+}
+.filmCaption svg {
+  width: 14px;
+  height: 14px;
+}
+.filmControls {
+  padding: 5px 8px;
+}
+.filmScrub {
+  flex: 1;
+  min-width: 0;
+}
+.filmTime {
+  flex: none;
+  color: #e7ccb6;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.filmChapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 0 7px 7px;
+}
+.filmChapters button {
+  min-height: 33px;
+  border: 1px solid #826453;
+  color: #f1d7be;
+  border-radius: 6px;
+  font-size: clamp(10px, 1.5vw, 12px);
+}
+.filmChapters button:is([aria-pressed="true"], :hover, :focus-visible) {
+  color: #271a12;
+  background: #f0d4b6;
+}
+.filmStage
+  :is(
+    .filmCapture,
+    .filmPhoto,
+    .filmViewfinder i,
+    .filmPlan,
+    .filmPlanWalls path,
+    .filmPlanFurniture,
+    .filmMeasurements,
+    .filmCameraRoute,
+    .filmBlueprint,
+    .filmWalk,
+    .filmWalkPhoto,
+    .filmWalkMarker,
+    .filmFlash
+  ) {
+  animation-delay: var(--film-seek, 0ms);
+  animation-duration: var(--film-duration);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+.filmCapture {
+  animation-name: film-capture;
+}
+.filmPhoto {
+  animation-name: film-camera;
+}
+.filmViewfinder i {
+  animation-name: film-sweep;
+}
+.filmPlan {
+  animation-name: film-plan;
+}
+.filmPlanWalls path {
+  animation-name: film-trace;
+}
+.filmPlanFurniture {
+  animation-name: film-furniture;
+}
+.filmMeasurements {
+  animation-name: film-measure;
+}
+.filmCameraRoute {
+  animation-name: film-route;
+}
+.filmBlueprint {
+  animation-name: film-lift;
+}
+.filmWalk {
+  animation-name: film-walk;
+}
+.filmWalkPhoto {
+  animation-name: film-dolly;
+}
+.filmWalkMarker {
+  animation-name: film-marker;
+}
+.filmFlash {
+  animation-name: film-flash;
+}
+@keyframes film-capture {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  33%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes film-camera {
+  0% {
+    transform: scale(1.03) translateX(-0.6%);
+  }
+  31%,
+  100% {
+    transform: scale(1.17) translateX(2%);
+  }
+}
+@keyframes film-sweep {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  24% {
+    top: 91%;
+    opacity: 0.95;
+  }
+  29%,
+  100% {
+    top: 91%;
+    opacity: 0;
+  }
+}
+@keyframes film-plan {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  32%,
+  59% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes film-trace {
+  0%,
+  27% {
+    stroke-dashoffset: 1;
+  }
+  43%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes film-furniture {
+  0%,
+  37% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  49%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes film-measure {
+  0%,
+  43% {
+    opacity: 0;
+  }
+  51%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes film-route {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  58%,
+  100% {
+    opacity: 0.87;
+  }
+}
+@keyframes film-lift {
+  0%,
+  52% {
+    transform: perspective(630px) rotateX(0) scale(1);
+  }
+  63%,
+  100% {
+    transform: perspective(630px) translateY(6%) rotateX(48deg) scale(1.36);
+  }
+}
+@keyframes film-walk {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  68%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes film-dolly {
+  0%,
+  61% {
+    transform: scale(1.04) translate(-1.1%, 1%);
+  }
+  100% {
+    transform: scale(1.21) translate(1.8%, 1%);
+  }
+}
+@keyframes film-marker {
+  0%,
+  69%,
+  89%,
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  75%,
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes film-flash {
+  0%,
+  24%,
+  31%,
+  58%,
+  67%,
+  100% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.63;
+  }
+  62% {
+    opacity: 0.38;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroBlueprint,
+  .heroSurface::after {
+    --lamp-x: 78%;
+    --lamp-y: 30%;
+    transition: none;
+  }
+}

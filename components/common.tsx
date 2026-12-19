@@ -1,8 +1,19 @@
+import { toast } from "sonner";
 import { type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { go, useDemo, type Product } from "@/lib/demo";
-import { Box, Check, Plus, Heart, ArrowRight, Store } from "lucide-react";
+import { go, stocks, useDemo, type Product } from "@/lib/demo";
+import {
+  Box,
+  Check,
+  Plus,
+  Heart,
+  ArrowRight,
+  Store,
+  ArrowUpRight,
+  Scale,
+  ShoppingBag,
+} from "lucide-react";
 export function Brand() {
   return (
     <button className="brand" onClick={() => go()}>
@@ -171,16 +182,35 @@ export function Photo({ x, index = 0 }: { x: Product; index?: number }) {
     />
   );
 }
-export function Compare({ id }: { id: number }) {
+export function Compare({
+  id,
+  compact = false,
+}: {
+  id: number;
+  compact?: boolean;
+}) {
   const { data, toggle } = useDemo();
   const active = data.compare.includes(id);
   return (
     <button
-      className="flex items-center gap-1"
+      className={compact ? "compareToggle compactCompare" : "compareToggle"}
+      aria-label={
+        compact ? (active ? "Müqayisədən çıxar" : "Müqayisə et") : undefined
+      }
+      title={
+        compact ? (active ? "Müqayisədən çıxar" : "Müqayisə et") : undefined
+      }
+      type="button"
       aria-pressed={active}
       onClick={() => toggle("compare", id)}
     >
-      {active ? (
+      {compact ? (
+        active ? (
+          <Check aria-hidden />
+        ) : (
+          <Scale aria-hidden />
+        )
+      ) : active ? (
         <>
           <Check />
           Əlavə edildi
@@ -200,7 +230,9 @@ export function Save({ x }: { x: Product }) {
   return (
     <button
       className="heart"
-      aria-label={x.name + " · Saxla"}
+      aria-label={
+        (active ? "Seçilmişlərdən çıxar: " : "Seçilmişlərə əlavə et: ") + x.name
+      }
       aria-pressed={active}
       onClick={() => toggle("saved", x.id)}
     >
@@ -208,37 +240,75 @@ export function Save({ x }: { x: Product }) {
     </button>
   );
 }
-export function Card({ x }: { x: Product }) {
+export function productModel(x: Product) {
+  const suffix = " · " + x.type;
+  return x.name.endsWith(suffix) ? x.name.slice(0, -suffix.length) : x.name;
+}
+export function money(value: number) {
   return (
-    <article>
-      <button
-        className="product"
-        onClick={() => go("C03/" + x.id + "/" + x.colors.indexOf(x.color))}
-      >
+    new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 2,
+    }).format(value) + " ₼"
+  );
+}
+export function AddToCart({ x }: { x: Product }) {
+  const { updateCart } = useDemo();
+  const available = x.status === "Aktiv" && x.stock !== stocks[2];
+  return (
+    <Button
+      type="button"
+      className="cartAdd"
+      disabled={!available}
+      onClick={() => {
+        if (updateCart(x.id, x.color, 1))
+          toast.success("Səbətə əlavə edildi", {
+            action: { label: "Səbətə bax", onClick: () => go("C17") },
+          });
+      }}
+    >
+      <ShoppingBag aria-hidden />{" "}
+      {available ? "Səbətə əlavə et" : "Stokda yoxdur"}
+    </Button>
+  );
+}
+
+export function Card({ x }: { x: Product }) {
+  const variant = x.colors.indexOf(x.color);
+  return (
+    <article className="productCard">
+      <a className="product" href={`#C03/${x.id}/${variant}`}>
         <Photo x={x} />
         <span className="info">
-          <b>
-            {x.name}
-            <strong>{x.price} ₼</strong>
-          </b>
+          <small>{x.shop}</small>
+          <span className="productNameRow">
+            <span>
+              <b>{productModel(x)}</b>
+              <small>{x.type}</small>
+            </span>
+            <span className="productOpen">
+              <ArrowUpRight aria-hidden />
+            </span>
+          </span>
+          <strong>{money(x.price)}</strong>
           <small>
-            {x.shop} · {x.size}
+            {x.color} · {x.size}
           </small>
-          <small>
-            {x.color} · {x.stock}
-          </small>
+          <small className="productStock">{x.stock}</small>
         </span>
-      </button>
-      <button
-        className="tryRoom"
-        aria-label={x.name + " 3D otaqda gör"}
-        onClick={() => go("A01/" + x.id + "/" + x.colors.indexOf(x.color))}
-      >
-        <Box />
-        3D
-      </button>
+      </a>
       <Save x={x} />
-      <Compare id={x.id} />
+      <div className="productActions">
+        <AddToCart x={x} />
+        <Compare id={x.id} compact />
+        <a
+          className="tryRoom"
+          href={`#A01/${x.id}/${variant}`}
+          aria-label={x.name + " 3D otaqda gör"}
+        >
+          <Box />
+          3D
+        </a>
+      </div>
     </article>
   );
 }

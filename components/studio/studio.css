@@ -767,3 +767,29 @@ html:has(.studio) {
   background: white;
   color: #222;
 }
+
+.studio,
+.studioSheet {
+  --rule: var(--line);
+  --brown: var(--copper);
+  color: var(--walnut);
+  background: var(--paper);
+}
+.studioTop [data-slot="button"] {
+  background: var(--walnut);
+}
+.studioTop [data-slot="button"]:hover {
+  background: #5a3c2c;
+}
+.studioTabs button[aria-pressed="true"],
+.studio .lightChoice[aria-pressed="true"] {
+  color: var(--walnut);
+  background: var(--parchment);
+}
+.studio .modes button[aria-pressed="true"] {
+  background: var(--walnut);
+  color: white;
+}
+.studio .pieces button:focus-visible {
+  outline-offset: -2px;
+}

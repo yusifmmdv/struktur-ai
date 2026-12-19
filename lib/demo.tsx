@@ -117,12 +117,14 @@ export const sample: Inquiry[] = [
     },
   },
 ];
+export type CartLine = { id: number; color: string; quantity: number };
 const initial = {
   products,
   stores: storeList,
   sid: 0,
   saved: [] as number[],
   compare: [] as number[],
+  cart: [] as CartLine[],
   requests: sample,
   account: { name: "", email: "", active: false, notify: true },
   application: "",
@@ -133,7 +135,7 @@ const key = "struktur-v2";
 function read(): Data {
   try {
     const value = localStorage.getItem(key);
-    if (value) return JSON.parse(value);
+    if (value) return { ...initial, ...JSON.parse(value) };
     const old = JSON.parse(localStorage.getItem("struktur-v1") || "null");
     if (old)
       return {
@@ -241,6 +243,35 @@ export function useModel() {
     shop: data.stores[x.sid].name,
   }));
   const live = all.filter((x) => x.status === "Aktiv");
+  function updateCart(id: number, color: string, delta: number) {
+    const current = data.cart.find(
+      (line) => line.id === id && line.color === color,
+    );
+    const product = live.find(
+      (item) => item.id === id && item.colors.includes(color),
+    );
+    if (delta > 0 && (!product || option(product, color).stock === stocks[2])) {
+      toast.error("Bu variant stokda yoxdur.");
+      return false;
+    }
+    const quantity = (current?.quantity ?? 0) + delta;
+    if (quantity > 99) {
+      toast("Maksimum miqdar 99 ədəddir.");
+      return false;
+    }
+    const rest = data.cart.filter((line) => line !== current);
+    return save({
+      cart: current
+        ? quantity <= 0
+          ? rest
+          : data.cart.map((line) =>
+              line === current ? { ...line, quantity } : line,
+            )
+        : quantity > 0
+          ? [...rest, { id, color, quantity }]
+          : rest,
+    });
+  }
   const mine = all.filter((x) => x.sid === data.sid);
   const inbox = data.requests.filter((r) => mine.some((x) => x.id === r.id));
   return {
@@ -256,6 +287,8 @@ export function useModel() {
     inbox,
     shop: data.stores[data.sid],
     toggle,
+    updateCart,
+    cartCount: data.cart.reduce((sum, line) => sum + line.quantity, 0),
     room,
     setRoom,
     scan,

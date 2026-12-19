@@ -1,6 +1,27 @@
 import { go, useDemo } from "@/lib/demo";
+import { useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bell,
+  Check,
+  ChevronRight,
+  Eye,
+  EyeOff,
+  Heart,
+  LifeBuoy,
+  LockKeyhole,
+  MapPin,
+  Package,
+  ChevronDown,
+  LogOut,
+  MessagesSquare,
+  ScanLine,
+  Store,
+  UserRound,
+} from "lucide-react";
 import { Button } from "./ui/button";
-import { Brand, Field, LinkBtn, Seller, Title, form } from "./common";
+import { Brand, Field, LinkBtn, Photo, Title, form } from "./common";
 import { toast } from "sonner";
 const auth: Record<string, [string, string]> = {
   L01: ["Hesaba giriş", "Daxil ol"],
@@ -12,7 +33,213 @@ const auth: Record<string, [string, string]> = {
   L07: ["Mağaza müraciəti", "Müraciəti göndər"],
   L08: ["Müraciətin statusu", "Girişə qayıt"],
 };
+function MerchantLogin() {
+  const { data, live, save } = useDemo();
+  const [shopIndex, selectShop] = useState(
+    data.stores[data.sid] ? data.sid : 0,
+  );
+  const shop = data.stores[shopIndex];
+  const [email, setEmail] = useState(shop.email);
+  const [manual, setManual] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [error, setError] = useState("");
+  const emailIndex = data.stores.findIndex(
+    (store) => store.email.toLowerCase() === email.trim().toLowerCase(),
+  );
+  const previewIndex = manual && emailIndex >= 0 ? emailIndex : shopIndex;
+  const preview = data.stores[previewIndex];
+  const products = live.filter((item) => item.sid === previewIndex);
+  const productIds = new Set(
+    data.products
+      .filter((item) => item.sid === previewIndex)
+      .map((item) => item.id),
+  );
+  const pending = data.requests.filter(
+    (request) =>
+      productIds.has(request.id) && !request.reply && !request.closed,
+  ).length;
+
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (manual && emailIndex < 0) {
+      setError(
+        "Demo mağazanın e-poçt ünvanını daxil edin və ya yuxarıdan mağaza seçin.",
+      );
+      return;
+    }
+    if (save({ sid: manual ? emailIndex : shopIndex })) go("S01");
+  }
+
+  return (
+    <main className="merchantLogin">
+      <div className="merchantLoginTop">
+        <Brand />
+        <a href="#C01">
+          <ArrowLeft aria-hidden /> Ana səhifə
+        </a>
+      </div>
+      <div className="merchantLoginLayout">
+        <form className="merchantLoginForm" onSubmit={submit}>
+          <div className="loginIntro">
+            <span className="loginMark">
+              <Store aria-hidden />
+            </span>
+            <h1>Mağaza girişi</h1>
+            <p>Mağaza seçin və idarəetmə panelini sınayın.</p>
+          </div>
+          <fieldset className="loginStores">
+            <legend>Demo mağaza seçin</legend>
+            {data.stores.map((store, i) => (
+              <label key={i}>
+                <input
+                  type="radio"
+                  name="demoStore"
+                  checked={shopIndex === i}
+                  onChange={() => {
+                    selectShop(i);
+                    setEmail(store.email);
+                    setError("");
+                  }}
+                />
+                <span className="loginStoreName">
+                  <b>{store.name}</b>
+                  <small>{store.address || store.city}</small>
+                </span>
+                <span className="loginRadio">
+                  <Check aria-hidden />
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <div className="loginManual">
+            <button
+              type="button"
+              className="loginDisclosure"
+              aria-expanded={manual}
+              aria-controls="login-credentials"
+              onClick={() => {
+                setManual(!manual);
+                setError("");
+                setVisible(false);
+              }}
+            >
+              <LockKeyhole aria-hidden /> E-poçtla giriş{" "}
+              <ChevronDown aria-hidden />
+            </button>
+            <div
+              className="loginCredentials"
+              id="login-credentials"
+              hidden={!manual}
+            >
+              <label className="loginField">
+                İş e-poçtu
+                <input
+                  type="email"
+                  name="email"
+                  required={manual}
+                  disabled={!manual}
+                  autoComplete="username"
+                  value={email}
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? "shop-email-error" : undefined}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    setError("");
+                  }}
+                />
+              </label>
+              {error && (
+                <p className="loginError" id="shop-email-error" role="alert">
+                  {error}
+                </p>
+              )}
+              <div className="loginField">
+                <label htmlFor="shop-password">Şifrə</label>
+                <div className="loginPassword">
+                  <input
+                    id="shop-password"
+                    type={visible ? "text" : "password"}
+                    name="password"
+                    defaultValue="demo123"
+                    minLength={6}
+                    required={manual}
+                    disabled={!manual}
+                    autoComplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    aria-controls="shop-password"
+                    aria-label={visible ? "Şifrəni gizlət" : "Şifrəni göstər"}
+                    onClick={() => setVisible(!visible)}
+                  >
+                    {visible ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
+                  </button>
+                </div>
+              </div>
+              <a href="#L04/shop">Şifrəni unutdum</a>
+            </div>
+          </div>
+          <Button className="loginSubmit">
+            {manual ? "Panelə daxil ol" : "Demo paneli aç"}{" "}
+            <ArrowRight aria-hidden />
+          </Button>
+          <div className="loginLinks">
+            <a href="#L07">
+              Mağazanızı əlavə edin <ChevronRight aria-hidden />
+            </a>
+            {data.application && <a href="#L08">Müraciətin statusu</a>}
+          </div>
+        </form>
+        <aside className="loginPreview" aria-label="Mağaza panelinin önbaxışı">
+          <div className="loginPreviewHead">
+            <span>Panel önbaxışı</span>
+            <a href={"#C07/" + previewIndex}>
+              Vitrinə bax <ArrowRight aria-hidden />
+            </a>
+          </div>
+          <div className="loginPreviewBody" key={previewIndex}>
+            <div className="loginPreviewTitle" role="status">
+              <span>
+                <MapPin aria-hidden /> {preview.city}
+                {preview.address && " · " + preview.address}
+              </span>
+              <h2>{preview.name}</h2>
+            </div>
+            <div className="loginMetrics">
+              <div>
+                <Package aria-hidden />
+                <b>{products.length}</b>
+                <small>Aktiv məhsul</small>
+              </div>
+              <div>
+                <MessagesSquare aria-hidden />
+                <b>{pending}</b>
+                <small>Yeni sorğu</small>
+              </div>
+            </div>
+            {products.length > 0 && (
+              <div className="loginProductPreview">
+                {products.slice(0, 2).map((item) => (
+                  <a key={item.id} href={"#C03/" + item.id}>
+                    <Photo x={item} />
+                    <span>{item.name}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+}
+
 export function Auth() {
+  const { screen } = useDemo();
+  return screen === "L06" ? <MerchantLogin /> : <AccountAuth />;
+}
+
+function AccountAuth() {
   const { screen: s, arg, save, data } = useDemo();
   const [title, cta] = auth[s];
   const seller = ["L06", "L07", "L08"].includes(s) || arg === "shop";
@@ -20,12 +247,6 @@ export function Auth() {
   const a = data.account;
   function submit(e: React.FormEvent<HTMLFormElement>) {
     const f = form(e);
-    if (s === "L06") {
-      const sid = data.stores.findIndex((x) => x.email === f.email);
-      if (sid < 0) return toast.error("Demo mağazalardan birini seçin.");
-      if (save({ sid })) go("S01");
-      return;
-    }
     if (s === "L07") {
       if (save({ application: f.name })) go("L08");
       return;
@@ -84,20 +305,20 @@ export function Auth() {
               <Field label="Məhsul sayı" type="number" />
             </>
           )}
-          {["L01", "L02", "L04", "L06", "L07"].includes(s) && (
+          {["L01", "L02", "L04", "L07"].includes(s) && (
             <Field
               label={seller ? "İş e-poçtu" : "E-poçt"}
               name="email"
               type="email"
-              value={s === "L06" ? data.stores[data.sid].email : a.email}
+              value={a.email}
             />
           )}
-          {["L01", "L02", "L05", "L06"].includes(s) && (
+          {["L01", "L02", "L05"].includes(s) && (
             <Field
               label={s === "L05" ? "Yeni şifrə" : "Şifrə (ən azı 6 simvol)"}
               name="password"
               type="password"
-              value={s === "L06" || s === "L01" ? "demo123" : ""}
+              value={s === "L01" ? "demo123" : ""}
             />
           )}
           {s === "L05" && (
@@ -114,7 +335,7 @@ export function Auth() {
           )}
           <Button>{cta}</Button>
           <div className="row">
-            {s === "L01" || s === "L06" ? (
+            {s === "L01" ? (
               <>
                 <button
                   type="button"
@@ -138,28 +359,6 @@ export function Auth() {
               </button>
             )}
           </div>
-          {s === "L06" && (
-            <>
-              <b>Demo mağaza seçin</b>
-              {data.stores.map((x, sid) => (
-                <Button
-                  type="button"
-                  key={sid}
-                  variant="outline"
-                  onClick={() => {
-                    if (save({ sid })) go("S01");
-                  }}
-                >
-                  {x.name}
-                </Button>
-              ))}
-              {data.application && (
-                <LinkBtn to="L08" outline>
-                  Müraciətin statusu
-                </LinkBtn>
-              )}
-            </>
-          )}
         </form>
       </div>
     </div>
@@ -167,84 +366,175 @@ export function Auth() {
 }
 export function Profile() {
   const { data, save, arg } = useDemo();
-  const a = data.account;
-  const menu = [
-    ["C10", "Sorğularım"],
-    ["C05", "Seçilmişlər"],
-    ["C12", "Şəxsi məlumatlar"],
-    ["C12/notify", "Bildirişlər"],
-    ["A01", "Otaq fotosu"],
-    ["C13", "Dəstək"],
+  const account = data.account;
+  const notifications = Boolean(arg);
+  const [name, setName] = useState(account.name);
+  const [email, setEmail] = useState(account.email);
+  const [notify, setNotify] = useState(account.notify);
+  const [saved, setSaved] = useState(false);
+  const changed = notifications
+    ? notify !== account.notify
+    : name !== account.name || email !== account.email;
+  const initials = account.name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0])
+    .join("")
+    .toLocaleUpperCase("az");
+  const tabs = [
+    {
+      to: "C12",
+      label: "Şəxsi məlumatlar",
+      icon: UserRound,
+      active: !notifications,
+    },
+    {
+      to: "C12/notify",
+      label: "Bildirişlər",
+      icon: Bell,
+      active: notifications,
+    },
   ];
+  const links = [
+    {
+      to: "C10",
+      label: "Sorğularım",
+      icon: MessagesSquare,
+      count: data.requests.length,
+    },
+    { to: "C05", label: "Seçilmişlər", icon: Heart, count: data.saved.length },
+    { to: "A01/scan", label: "Otağı skan et", icon: ScanLine },
+    { to: "C13", label: "Dəstək", icon: LifeBuoy },
+    { to: "L06", label: "Mağaza girişi", icon: Store },
+  ];
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!changed) return;
+    const next = notifications
+      ? { ...account, notify }
+      : { ...account, name: name.trim(), email: email.trim() };
+    if (!save({ account: next })) return;
+    setName(next.name);
+    setEmail(next.email);
+    setSaved(true);
+  }
+
   return (
-    <>
-      <Title
-        title="Hesabım"
-        sub={a.active ? a.email : "Qonaq · Bu brauzerdə saxlanılır"}
-      >
-        {!a.active && <LinkBtn to="L01">Hesaba giriş</LinkBtn>}
-      </Title>
-      <div className="account">
-        <div className="stack">
-          {menu.map(([path, label]) => (
-            <LinkBtn
-              key={path}
-              to={path}
-              outline={path !== (arg ? "C12/notify" : "C12")}
-            >
-              {label}
-            </LinkBtn>
+    <div className="profilePage">
+      <div className="profileHeader">
+        <span className="profileAvatar" aria-hidden>
+          {initials || <UserRound />}
+        </span>
+        <div>
+          <h1>Hesabım</h1>
+          <p>{account.active ? account.email : "Qonaq hesabı"}</p>
+        </div>
+        {!account.active && (
+          <LinkBtn to="L01">
+            Hesaba giriş <ArrowRight aria-hidden />
+          </LinkBtn>
+        )}
+      </div>
+      <div className="profileLayout">
+        <nav className="profileLinks" aria-label="Hesab keçidləri">
+          {links.map(({ to, label, icon: Icon, count }) => (
+            <a key={to} href={"#" + to}>
+              <Icon aria-hidden />
+              <span>{label}</span>
+              {count !== undefined && <small>{count}</small>}
+              <ChevronRight aria-hidden />
+            </a>
           ))}
-          <Seller />
-          {a.active && (
+          {account.active && (
             <button
+              type="button"
               onClick={() => {
-                save({ account: { ...a, active: false } });
-                go();
+                if (save({ account: { ...account, active: false } })) go();
               }}
             >
-              Çıxış
+              <LogOut aria-hidden /> Çıxış
             </button>
           )}
-        </div>
-        <form
-          className="box stack"
-          onSubmit={(e) => {
-            const f = form(e);
-            if (
-              save({
-                account: arg ? { ...a, notify: !!f.notify } : { ...a, ...f },
-              })
-            )
-              toast.success("Yadda saxlanıldı");
-          }}
-        >
-          {arg ? (
-            <>
-              <h3>Bildirişlər</h3>
-              <label className="row">
+        </nav>
+        <div className="profileSettings">
+          <nav className="profileTabs" aria-label="Hesab ayarları">
+            {tabs.map(({ to, label, icon: Icon, active }) => (
+              <a
+                key={to}
+                href={"#" + to}
+                aria-current={active ? "page" : undefined}
+              >
+                <Icon aria-hidden />
+                {label}
+              </a>
+            ))}
+          </nav>
+          <form onSubmit={submit} className="profileForm">
+            {notifications ? (
+              <label className="profileSwitch">
+                <span>
+                  <b>Mağaza cavabları</b>
+                  <small>
+                    Sorğularınıza gələn cavablar üçün bildiriş ayarı.
+                  </small>
+                </span>
                 <input
                   type="checkbox"
-                  name="notify"
-                  defaultChecked={a.notify}
+                  role="switch"
+                  checked={notify}
+                  onChange={(event) => {
+                    setNotify(event.target.checked);
+                    setSaved(false);
+                  }}
                 />
-                Mağaza cavablarını bildir
               </label>
-              <LinkBtn to="C10" outline>
-                Sorğularıma bax
-              </LinkBtn>
-            </>
-          ) : (
-            <>
-              <h3>Şəxsi məlumatlar</h3>
-              <Field name="name" label="Ad və soyad" value={a.name} />
-              <Field name="email" label="E-poçt" value={a.email} type="email" />
-            </>
-          )}
-          <Button>Yadda saxla</Button>
-        </form>
+            ) : (
+              <>
+                <label>
+                  Ad və soyad
+                  <input
+                    name="name"
+                    autoComplete="name"
+                    value={name}
+                    required
+                    onChange={(event) => {
+                      setName(event.target.value);
+                      setSaved(false);
+                    }}
+                  />
+                </label>
+                <label>
+                  E-poçt
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    value={email}
+                    required
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      setSaved(false);
+                    }}
+                  />
+                </label>
+              </>
+            )}
+            <div className="profileFormActions">
+              <small role="status">
+                {saved
+                  ? "Yadda saxlanıldı"
+                  : "Ayarlar bu brauzerdə saxlanılır."}
+              </small>
+              <Button disabled={!changed}>
+                {saved ? <Check aria-hidden /> : null}{" "}
+                {saved ? "Saxlanıldı" : "Yadda saxla"}
+              </Button>
+            </div>
+          </form>
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 const faq = [
